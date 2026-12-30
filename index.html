@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priyanka B N | Interactive 3D Robot Portfolio</title>
+    <meta
+      name="description"
+      content="Priyanka B N — Aspiring Python Full Stack Developer interactive 3D robot office portfolio."
+    />
+    <meta name="theme-color" content="#050507" />
+    <link rel="shortcut icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loading-text">
+          INITIALIZING PORTFOLIO OFFICE
+        </div>
+        <div class="loading-progress-bar">
+          <div class="loading-progress-fill" id="loading-progress"></div>
+        </div>
+        <div class="loading-percent" id="loading-percent">0%</div>
+        <div id="loading-error" class="loading-error hidden"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 1: PERSONAL WELCOME PAGE -->
+    <section id="welcome-screen" aria-label="Welcome screen">
+      <canvas id="welcome-canvas"></canvas>
+      <div class="welcome-overlay">
+        <div class="welcome-badge">INTERACTIVE 3D PORTFOLIO</div>
+        <h1>Priyanka <span class="name-orange">B N</span></h1>
+        <p class="welcome-role">
+          Python Full Stack Developer | Aspiring Software Developer
+        </p>
+        <p class="welcome-tagline">"Welcome to my interactive portfolio."</p>
+        <button id="enter-btn" class="enter-btn" type="button">
+          Enter My Portfolio
+        </button>
+        <div class="welcome-hint" aria-hidden="true">
+          Click Enter to explore the 3D office &rarr;
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MY PORTFOLIO OFFICE -->
+    <main id="office-container" class="hidden" aria-label="3D portfolio office">
+      <canvas id="office-canvas"></canvas>
+
+      <!-- Top hint bar -->
+      <div id="office-hints" class="office-hints">
+        <p>Click any robot employee to explore its portfolio section.</p>
+      </div>
+
+      <!-- Quick-select navigation pills -->
+      <nav class="section-pills" aria-label="Portfolio sections">
+        <button type="button" class="pill-btn" data-section="home">Home</button>
+        <button type="button" class="pill-btn" data-section="about">About Me</button>
+        <button type="button" class="pill-btn" data-section="skills">Skills</button>
+        <button type="button" class="pill-btn" data-section="projects">Projects</button>
+        <button type="button" class="pill-btn" data-section="education">Education</button>
+        <button type="button" class="pill-btn" data-section="experience">Experience</button>
+        <button type="button" class="pill-btn" data-section="contact">Contact</button>
+      </nav>
+
+      <!-- Global mute button -->
+      <button
+        id="mute-global"
+        class="mute-global"
+        type="button"
+        aria-label="Mute or unmute voice narration"
+        title="Mute / Unmute"
+      >
+        &#128266;
+      </button>
+
+      <!-- Back to Welcome -->
+      <button id="back-welcome-btn" class="back-btn" type="button">
+        &larr; Welcome
+      </button>
+
+      <!-- Conversation Panel -->
+      <aside id="conv-panel" class="conv-panel hidden" aria-live="polite">
+        <div class="conv-header">
+          <div class="conv-avatar" id="conv-avatar">H</div>
+          <div class="conv-info">
+            <div id="conv-name" class="conv-name">Home Robot</div>
+            <div id="conv-dept" class="conv-dept">Home Section</div>
+          </div>
+          <button
+            id="conv-close-x"
+            class="icon-close"
+            type="button"
+            aria-label="Close panel"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="conv-divider"></div>
+
+        <div class="conv-body">
+          <div class="conv-bubble-wrap">
+            <div class="conv-bubble" id="conv-bubble">
+              <p id="conv-text"></p>
+            </div>
+          </div>
+
+          <!-- Section-specific cards / content -->
+          <div id="conv-content" class="conv-content"></div>
+        </div>
+
+        <div class="conv-controls">
+          <button id="conv-repeat" class="btn-rep" type="button">
+            &#8635; Repeat
+          </button>
+          <button id="conv-stop" class="btn-stop" type="button">
+            &#9632; Stop
+          </button>
+          <button id="conv-close" class="btn-close" type="button">
+            Close
+          </button>
+        </div>
+        <div id="conv-status" class="conv-status">Idle</div>
+      </aside>
+    </main>
+
+    <!-- WebGL Fallback -->
+    <div id="webgl-fallback" class="webgl-fallback hidden">
+      <div class="fallback-content">
+        <h2>WebGL Not Supported</h2>
+        <p>
+          Your browser does not support WebGL, which is required to view the 3D
+          portfolio office.
+        </p>
+        <p>Please try a modern browser such as Chrome, Edge, or Safari.</p>
+      </div>
+    </div>
+
+    <!-- Three.js r128 (loaded BEFORE script.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
